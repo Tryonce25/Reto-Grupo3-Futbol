@@ -8,9 +8,9 @@ public class Jugador {
     private String posicion;
     private int id_equipo;
     private String descripcion;
-    private String imagen; // Base64
+    private String jugadorimg_base64; // Base64
 
-    public Jugador(int id_jugador, String nombre, int edad, String nacionalidad, String posicion, int id_equipo, String descripcion, String imagen) {
+    public Jugador(int id_jugador, String nombre, int edad, String nacionalidad, String posicion, int id_equipo, String descripcion, String jugadorimg_base64) {
         this.id_jugador = id_jugador;
         this.nombre = nombre;
         this.edad = edad;
@@ -18,7 +18,7 @@ public class Jugador {
         this.posicion = posicion;
         this.id_equipo = id_equipo;
         this.descripcion = descripcion;
-        this.imagen = imagen;
+        this.jugadorimg_base64 = jugadorimg_base64;
     }
 
     // Todos los Getters
@@ -51,6 +51,6 @@ public class Jugador {
     }
 
     public String getImagen() {
-        return imagen;
+        return jugadorimg_base64;
     }
 }

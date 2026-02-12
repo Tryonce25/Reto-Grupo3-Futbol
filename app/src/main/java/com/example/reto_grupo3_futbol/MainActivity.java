@@ -151,14 +151,7 @@ public class MainActivity extends AppCompatActivity {
            }
         */
 
-        // --- DATOS DE PRUEBA (BORRAR ESTO CUANDO IMPLEMENTES EL JSON) ---
-        // Esto es solo para que la app no crashee si la pruebas sin el JSON
-        listaEquipos.add(new Equipo(1, "Real Madrid", "España", "Ancelotti", "Bernabeu", 1902, ""));
-        listaEquipos.add(new Equipo(2, "FC Barcelona", "España", "Xavi", "Camp Nou", 1899, ""));
 
-        listaJugadores.add(new Jugador(1, "Bellingham", 20, "Inglaterra", "Mediocentro", 1, "Estrella", ""));
-        listaJugadores.add(new Jugador(2, "Vinicius Jr", 23, "Brasil", "Delantero", 1, "Rápido", ""));
-        // -----------------------------------------------------------------------
     }
 
     private void filtrarListaEquipos(String texto) {

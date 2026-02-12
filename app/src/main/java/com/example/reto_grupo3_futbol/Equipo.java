@@ -6,17 +6,19 @@ public class Equipo {
     private String pais_origen;
     private String director;
     private String estadio;
-    private int anyo_fundacion;
-    private String imagen; // Base64
+    private int anio_fundacion;
+    private String descripcion;
+    private String equipoimg_base64; // Base64
 
-    public Equipo(int id_equipo, String nombre, String pais_origen, String director, String estadio, int anyo_fundacion, String imagen) {
+    public Equipo(int id_equipo, String nombre, String pais_origen, String director, String estadio, int anyo_fundacion, String descripcion,String equipoimg_base64) {
         this.id_equipo = id_equipo;
         this.nombre = nombre;
         this.pais_origen = pais_origen;
         this.director = director;
         this.estadio = estadio;
-        this.anyo_fundacion = anyo_fundacion;
-        this.imagen = imagen;
+        this.anio_fundacion = anyo_fundacion;
+        this.equipoimg_base64 = equipoimg_base64;
+        this.descripcion = descripcion;
     }
 
     // Todos los Getters
@@ -41,10 +43,12 @@ public class Equipo {
     }
 
     public int getAnyo_fundacion() {
-        return anyo_fundacion;
+        return anio_fundacion;
     }
 
     public String getImagen() {
-        return imagen;
+        return equipoimg_base64;
     }
+
+    public String getDescripcion(){return descripcion;}
 }
