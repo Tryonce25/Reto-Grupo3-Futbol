@@ -36,18 +36,19 @@ public class JugadorAdapter extends RecyclerView.Adapter<JugadorAdapter.JugadorV
     public void onBindViewHolder(@NonNull JugadorViewHolder holder, int position) {
         Jugador jugador = listaJugadores.get(position);
         holder.txtNombre.setText(jugador.getNombre());
-        holder.txtPosicion.setText("Posición: " + jugador.getPosicion());
-        holder.txtNacionalidad.setText("Nacionalidad: " + jugador.getNacionalidad());
+        // ... tus otros sets (posición, nacionalidad, etc.) ...
 
-        if (jugador.getImagen() != null && !jugador.getImagen().isEmpty()) {
-            try {
-                byte[] decodedString = Base64.decode(jugador.getImagen(), Base64.DEFAULT);
-                Bitmap decodedByte = BitmapFactory.decodeByteArray(decodedString, 0, decodedString.length);
-                holder.imgFoto.setImageBitmap(decodedByte);
-            } catch (Exception e) {
-                e.printStackTrace();
-            }
-        }
+        // CONFIGURAR EL CLIC EN LA TARJETA
+        holder.itemView.setOnClickListener(v -> {
+            android.content.Intent intent = new android.content.Intent(v.getContext(), DetailActivity.class);
+
+            intent.putExtra("nombre", jugador.getNombre());
+            intent.putExtra("info1", "Posición: " + jugador.getPosicion() + " | Edad: " + jugador.getEdad());
+            intent.putExtra("info2", "Nacionalidad: " + jugador.getNacionalidad() + "\n\nDescripción:\n" + jugador.getDescripcion());
+            intent.putExtra("imagen", jugador.getImagen()); // Usando el nuevo nombre de variable
+
+            v.getContext().startActivity(intent);
+        });
     }
 
     @Override

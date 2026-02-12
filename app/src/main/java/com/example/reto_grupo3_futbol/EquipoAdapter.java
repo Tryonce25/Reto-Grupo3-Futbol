@@ -36,18 +36,20 @@ public class EquipoAdapter extends RecyclerView.Adapter<EquipoAdapter.EquipoView
     public void onBindViewHolder(@NonNull EquipoViewHolder holder, int position) {
         Equipo equipo = listaEquipos.get(position);
         holder.txtNombre.setText(equipo.getNombre());
-        holder.txtDirector.setText("Director: " + equipo.getDirector());
-        holder.txtEstadio.setText("Estadio: " + equipo.getEstadio());
+        // ... tus otros sets (director, estadio, etc.) ...
 
-        if (equipo.getImagen() != null && !equipo.getImagen().isEmpty()) {
-            try {
-                byte[] decodedString = Base64.decode(equipo.getImagen(), Base64.DEFAULT);
-                Bitmap decodedByte = BitmapFactory.decodeByteArray(decodedString, 0, decodedString.length);
-                holder.imgFoto.setImageBitmap(decodedByte);
-            } catch (Exception e) {
-                e.printStackTrace();
-            }
-        }
+        // CONFIGURAR EL CLIC EN LA TARJETA
+        holder.itemView.setOnClickListener(v -> {
+            android.content.Intent intent = new android.content.Intent(v.getContext(), DetailActivity.class);
+
+            // Pasamos los datos con las "llaves" que espera DetailActivity
+            intent.putExtra("nombre", equipo.getNombre());
+            intent.putExtra("info1", "País: " + equipo.getPais_origen() + " | Fundado: " + equipo.getAnyo_fundacion());
+            intent.putExtra("info2", "Director Técnico: " + equipo.getDirector() + "\nEstadio: " + equipo.getEstadio());
+            intent.putExtra("imagen", equipo.getImagen()); // Usando el nuevo nombre de variable
+
+            v.getContext().startActivity(intent);
+        });
     }
 
     @Override
