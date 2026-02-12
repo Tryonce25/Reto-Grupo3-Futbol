@@ -10,15 +10,16 @@ import android.widget.Toast;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
+
+import java.io.IOException;
+import java.io.InputStream;
+import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
 import java.util.List;
 
 // Importaciones necesarias para cuando agregues GSON
-// import com.google.gson.Gson;
-// import com.google.gson.reflect.TypeToken;
-// import java.io.IOException;
-// import java.io.InputStream;
-// import java.nio.charset.StandardCharsets;
+import com.google.gson.Gson;
+
 
 public class MainActivity extends AppCompatActivity {
 
@@ -41,26 +42,25 @@ public class MainActivity extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_main);
 
-        // 1. Inicializar componentes de la UI
-        txtBusca = findViewById(R.id.TxtBusca); // Asegúrate que el ID sea TxtBusca en tu XML
+        // 1. Initialize UI
+        txtBusca = findViewById(R.id.TxtBusca);
         btnBuscar = findViewById(R.id.btnBuscar);
         btnMostrarTodo = findViewById(R.id.BtnMostrarTodo);
         radioGroup = findViewById(R.id.RadioGroup);
-        rBtnEquipos = findViewById(R.id.RBtnEquipos); // Asegúrate del ID exacto
-        rBtnJugadores = findViewById(R.id.RBtnJugadores); // Asegúrate del ID exacto
+        rBtnEquipos = findViewById(R.id.RBtnEquipos);
+        rBtnJugadores = findViewById(R.id.RBtnJugadores);
         recyclerView = findViewById(R.id.RecyclerView);
 
-        // 2. Configurar RecyclerView
         recyclerView.setLayoutManager(new LinearLayoutManager(this));
 
-        // 3. Cargar datos (Lógica a implementar con JSON)
+        // 2. Load data FIRST
         cargarDatosDesdeJson();
 
-        // 4. Inicializar Adaptadores
+        // 3. Initialize Adapters WITH the loaded data
         equipoAdapter = new EquipoAdapter(listaEquipos);
         jugadorAdapter = new JugadorAdapter(listaJugadores);
 
-        // Configuración inicial: mostrar Equipos por defecto
+        // 4. Default view
         recyclerView.setAdapter(equipoAdapter);
 
         // 5. Listeners (Comportamiento de botones)
@@ -112,46 +112,37 @@ public class MainActivity extends AppCompatActivity {
     }
 
     private void cargarDatosDesdeJson() {
-        // -----------------------------------------------------------------------
-        // TODO: ZONA DE CARGA DE DATOS MONGODB .JSON
-        // -----------------------------------------------------------------------
-        /*
-           INSTRUCCIONES PARA COMPLETAR ESTA PARTE:
+        try {
+            Gson gson = new Gson();
 
-           1. Coloca tus archivos .json en la carpeta 'assets' (src/main/assets).
-           2. Usa la siguiente lógica dentro de un bloque try-catch:
+            // LOAD EQUIPOS
+            String jsonEquipos = readStringFromAssets("equipos.json");
+            java.lang.reflect.Type tipoListaEquipos = new com.google.gson.reflect.TypeToken<ArrayList<Equipo>>(){}.getType();
+            List<Equipo> tempEquipos = gson.fromJson(jsonEquipos, tipoListaEquipos);
+            if (tempEquipos != null) listaEquipos.addAll(tempEquipos);
 
-           try {
-               // LEER JSON EQUIPOS
-               InputStream isEquipos = getAssets().open("equipos.json");
-               int sizeEquipos = isEquipos.available();
-               byte[] bufferEquipos = new byte[sizeEquipos];
-               isEquipos.read(bufferEquipos);
-               isEquipos.close();
-               String jsonEquipos = new String(bufferEquipos, StandardCharsets.UTF_8);
+            // LOAD JUGADORES
+            String jsonJugadores = readStringFromAssets("jugadores.json");
+            java.lang.reflect.Type tipoListaJugadores = new com.google.gson.reflect.TypeToken<ArrayList<Jugador>>(){}.getType();
+            List<Jugador> tempJugadores = gson.fromJson(jsonJugadores, tipoListaJugadores);
+            if (tempJugadores != null) listaJugadores.addAll(tempJugadores);
 
-               // CONVERTIR A OBJETOS USANDO GSON
-               Gson gson = new Gson();
-               java.lang.reflect.Type tipoListaEquipos = new com.google.gson.reflect.TypeToken<ArrayList<Equipo>>(){}.getType();
-               listaEquipos = gson.fromJson(jsonEquipos, tipoListaEquipos);
+        } catch (IOException e) {
+            e.printStackTrace();
+            Toast.makeText(this, "Error loading JSON files", Toast.LENGTH_SHORT).show();
+        }
+    }
+    private String readStringFromAssets(String fileName) throws IOException {
+        StringBuilder stringBuilder = new StringBuilder();
+        try (InputStream is = getAssets().open(fileName);
+             java.io.BufferedReader reader = new java.io.BufferedReader(new java.io.InputStreamReader(is, StandardCharsets.UTF_8))) {
 
-               // LEER JSON JUGADORES (Repetir proceso)
-               InputStream isJugadores = getAssets().open("jugadores.json");
-               int sizeJugadores = isJugadores.available();
-               byte[] bufferJugadores = new byte[sizeJugadores];
-               isJugadores.read(bufferJugadores);
-               isJugadores.close();
-               String jsonJugadores = new String(bufferJugadores, StandardCharsets.UTF_8);
-
-               java.lang.reflect.Type tipoListaJugadores = new com.google.gson.reflect.TypeToken<ArrayList<Jugador>>(){}.getType();
-               listaJugadores = gson.fromJson(jsonJugadores, tipoListaJugadores);
-
-           } catch (IOException e) {
-               e.printStackTrace();
-           }
-        */
-
-
+            String line;
+            while ((line = reader.readLine()) != null) {
+                stringBuilder.append(line);
+            }
+        }
+        return stringBuilder.toString();
     }
 
     private void filtrarListaEquipos(String texto) {

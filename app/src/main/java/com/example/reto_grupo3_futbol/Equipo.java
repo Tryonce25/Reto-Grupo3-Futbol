@@ -1,54 +1,41 @@
 package com.example.reto_grupo3_futbol;
 
+import com.google.gson.annotations.SerializedName;
+
 public class Equipo {
+    @SerializedName("id_equipo")
     private int id_equipo;
+
+    @SerializedName("nombre")
     private String nombre;
+
+    @SerializedName("pais_origen")
     private String pais_origen;
+
+    @SerializedName("director")
     private String director;
+
+    @SerializedName("estadio")
     private String estadio;
+
+    @SerializedName("anio_fundacion")
     private int anio_fundacion;
+
+    @SerializedName("descripcion")
     private String descripcion;
-    private String equipoimg_base64; // Base64
 
-    public Equipo(int id_equipo, String nombre, String pais_origen, String director, String estadio, int anyo_fundacion, String descripcion,String equipoimg_base64) {
-        this.id_equipo = id_equipo;
-        this.nombre = nombre;
-        this.pais_origen = pais_origen;
-        this.director = director;
-        this.estadio = estadio;
-        this.anio_fundacion = anyo_fundacion;
-        this.equipoimg_base64 = equipoimg_base64;
-        this.descripcion = descripcion;
-    }
+    @SerializedName("equipoimg_base64")
+    private String equipoimg_base64;
 
-    // Todos los Getters
-    public int getId_equipo() {
-        return id_equipo;
-    }
+    // IMPORTANTE: GSON no necesita el constructor manual,
+    // pero puedes dejarlo si lo usas en otras partes.
 
-    public String getNombre() {
-        return nombre;
-    }
-
-    public String getPais_origen() {
-        return pais_origen;
-    }
-
-    public String getDirector() {
-        return director;
-    }
-
-    public String getEstadio() {
-        return estadio;
-    }
-
-    public int getAnyo_fundacion() {
-        return anio_fundacion;
-    }
-
-    public String getImagen() {
-        return equipoimg_base64;
-    }
-
-    public String getDescripcion(){return descripcion;}
+    public int getId_equipo() { return id_equipo; }
+    public String getNombre() { return nombre; }
+    public String getPais_origen() { return pais_origen; }
+    public String getDirector() { return director; }
+    public String getEstadio() { return estadio; }
+    public int getAnyo_fundacion() { return anio_fundacion; }
+    public String getImagen() { return equipoimg_base64; }
+    public String getDescripcion() { return descripcion; }
 }
