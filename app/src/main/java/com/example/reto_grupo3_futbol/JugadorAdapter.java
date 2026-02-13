@@ -1,5 +1,6 @@
 package com.example.reto_grupo3_futbol;
 
+import android.content.Intent;
 import android.graphics.Bitmap;
 import android.graphics.BitmapFactory;
 import android.util.Base64;
@@ -13,12 +14,9 @@ import androidx.recyclerview.widget.RecyclerView;
 import java.util.List;
 
 public class JugadorAdapter extends RecyclerView.Adapter<JugadorAdapter.JugadorViewHolder> {
-
     private List<Jugador> listaJugadores;
 
-    public JugadorAdapter(List<Jugador> listaJugadores) {
-        this.listaJugadores = listaJugadores;
-    }
+    public JugadorAdapter(List<Jugador> listaJugadores) { this.listaJugadores = listaJugadores; }
 
     public void setListaFiltrada(List<Jugador> listaFiltrada) {
         this.listaJugadores = listaFiltrada;
@@ -39,26 +37,32 @@ public class JugadorAdapter extends RecyclerView.Adapter<JugadorAdapter.JugadorV
         holder.txtPosicion.setText("Posición: " + jugador.getPosicion());
         holder.txtNacionalidad.setText("Nacionalidad: " + jugador.getNacionalidad());
 
-        if (jugador.getImagen() != null && !jugador.getImagen().isEmpty()) {
+        String imgStr = jugador.getImagen();
+        if (imgStr != null && !imgStr.isEmpty()) {
             try {
-                byte[] decodedString = Base64.decode(jugador.getImagen(), Base64.DEFAULT);
-                Bitmap decodedByte = BitmapFactory.decodeByteArray(decodedString, 0, decodedString.length);
-                holder.imgFoto.setImageBitmap(decodedByte);
-            } catch (Exception e) {
-                e.printStackTrace();
-            }
+                if (imgStr.contains(",")) imgStr = imgStr.split(",")[1];
+                byte[] decoded = Base64.decode(imgStr, Base64.DEFAULT);
+                Bitmap bmp = BitmapFactory.decodeByteArray(decoded, 0, decoded.length);
+                holder.imgFoto.setImageBitmap(bmp);
+            } catch (Exception e) { e.printStackTrace(); }
         }
+
+        holder.itemView.setOnClickListener(v -> {
+            Intent intent = new Intent(v.getContext(), DetailActivity.class);
+            intent.putExtra("nombre", jugador.getNombre());
+            intent.putExtra("info1", jugador.getPosicion() + " | " + jugador.getEdad() + " años");
+            intent.putExtra("info2", "Nacionalidad: " + jugador.getNacionalidad() + "\n\n" + jugador.getDescripcion());
+            intent.putExtra("imagen", jugador.getImagen());
+            v.getContext().startActivity(intent);
+        });
     }
 
     @Override
-    public int getItemCount() {
-        return listaJugadores.size();
-    }
+    public int getItemCount() { return listaJugadores.size(); }
 
     public static class JugadorViewHolder extends RecyclerView.ViewHolder {
         TextView txtNombre, txtPosicion, txtNacionalidad;
         ImageView imgFoto;
-
         public JugadorViewHolder(@NonNull View itemView) {
             super(itemView);
             txtNombre = itemView.findViewById(R.id.txtNombreJugador);

@@ -71,6 +71,7 @@ public class MainActivity extends AppCompatActivity {
             public void onCheckedChanged(RadioGroup group, int checkedId) {
                 if (checkedId == R.id.RBtnEquipos) {
                     recyclerView.setAdapter(equipoAdapter);
+
                 } else if (checkedId == R.id.RBtnJugadores) {
                     recyclerView.setAdapter(jugadorAdapter);
                 }
@@ -109,6 +110,7 @@ public class MainActivity extends AppCompatActivity {
                 }
             }
         });
+
     }
 
     private void cargarDatosDesdeJson() {
