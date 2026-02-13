@@ -26,11 +26,7 @@ public class Jugador {
 
     @SerializedName("jugadorimg_base64")
     private String jugadorimg_base64;
-
-    // GSON will use this empty constructor or reflection to fill fields
     public Jugador() {}
-
-    // Your existing Getters
     public int getId_jugador() { return id_jugador; }
     public String getNombre() { return nombre; }
     public int getEdad() { return edad; }

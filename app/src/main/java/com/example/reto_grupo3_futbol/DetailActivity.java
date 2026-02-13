@@ -31,7 +31,6 @@ public class DetailActivity extends AppCompatActivity {
             String imgBase64 = datos.getString("imagen");
             if (imgBase64 != null && !imgBase64.isEmpty()) {
                 try {
-                    // Limpiar encabezado si existe
                     if (imgBase64.contains(",")) imgBase64 = imgBase64.split(",")[1];
                     byte[] decoded = Base64.decode(imgBase64, Base64.DEFAULT);
                     Bitmap bitmap = BitmapFactory.decodeByteArray(decoded, 0, decoded.length);

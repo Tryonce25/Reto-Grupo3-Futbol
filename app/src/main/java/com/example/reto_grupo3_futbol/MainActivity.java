@@ -17,7 +17,7 @@ import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
 import java.util.List;
 
-// Importaciones necesarias para cuando agregues GSON
+// Importaciones necesarias para GSON
 import com.google.gson.Gson;
 
 
@@ -42,7 +42,6 @@ public class MainActivity extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_main);
 
-        // 1. Initialize UI
         txtBusca = findViewById(R.id.TxtBusca);
         btnBuscar = findViewById(R.id.btnBuscar);
         btnMostrarTodo = findViewById(R.id.BtnMostrarTodo);
@@ -53,17 +52,14 @@ public class MainActivity extends AppCompatActivity {
 
         recyclerView.setLayoutManager(new LinearLayoutManager(this));
 
-        // 2. Load data FIRST
         cargarDatosDesdeJson();
 
-        // 3. Initialize Adapters WITH the loaded data
         equipoAdapter = new EquipoAdapter(listaEquipos);
         jugadorAdapter = new JugadorAdapter(listaJugadores);
 
-        // 4. Default view
         recyclerView.setAdapter(equipoAdapter);
 
-        // 5. Listeners (Comportamiento de botones)
+        // Listeners
 
         // Cambio de Radio Button (Equipos vs Jugadores)
         radioGroup.setOnCheckedChangeListener(new RadioGroup.OnCheckedChangeListener() {
@@ -97,7 +93,7 @@ public class MainActivity extends AppCompatActivity {
             }
         });
 
-        // Botón Mostrar Todo
+        // Botón Mostrar
         btnMostrarTodo.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {

@@ -27,8 +27,7 @@ public class Equipo {
     @SerializedName("equipoimg_base64")
     private String equipoimg_base64;
 
-    // IMPORTANTE: GSON no necesita el constructor manual,
-    // pero puedes dejarlo si lo usas en otras partes.
+    // GSON no necesita el constructor manual nos lo podemos saltar
 
     public int getId_equipo() { return id_equipo; }
     public String getNombre() { return nombre; }

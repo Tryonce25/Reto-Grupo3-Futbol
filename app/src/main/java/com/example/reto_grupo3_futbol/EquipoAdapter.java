@@ -37,7 +37,7 @@ public class EquipoAdapter extends RecyclerView.Adapter<EquipoAdapter.EquipoView
         holder.txtDirector.setText("Director: " + equipo.getDirector());
         holder.txtEstadio.setText("Estadio: " + equipo.getEstadio());
 
-        // Cargar imagen en la lista
+        // Cargar imagen en la lista con el base 64 decoder
         String imgStr = equipo.getImagen();
         if (imgStr != null && !imgStr.isEmpty()) {
             try {
